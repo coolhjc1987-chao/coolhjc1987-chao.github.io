@@ -510,6 +510,28 @@
 .hotel-leg{padding:10px 0 12px;border-bottom:1px solid var(--line)}.hotel-leg h4,.hotel-leg p{margin:4px 0}.hotel-leg p{font-size:14px}.hotel-leg .map-link{min-height:38px;padding:4px 9px;font-size:12px;margin-top:4px}.daily-route .route-svg{max-height:300px}.daily-route h3{margin-top:8px}.hotel-leg:last-child{border:0}
 </style>
 <noscript><style>.panel{display:block !important} nav.tabbar{display:none}</style></noscript>
+
+<style id="tokyo-guide-view-style">
+#tg-ui [hidden],#tg-ui[hidden],#tg-fallback[hidden]{display:none!important}
+#tg-ui{scroll-margin-top:16px}
+#tg-home-title,#tg-title{scroll-margin-top:16px}
+#tg-title{margin:14px 0 5px}
+.tg-label{font-size:1rem;margin:22px 0 9px}
+.tg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px}
+.tg-tile,.tg-back,.tg-neighbors a{color:#225343;text-decoration:none;border:1px solid #ded8cf;border-radius:13px;background:#fffcf8}
+.tg-tile{display:grid;gap:4px;align-content:center;min-height:64px;padding:10px 12px}
+.tg-tile strong{font-size:1rem}.tg-tile small{font-size:.78rem;color:#57534e;margin-left:.22em}
+.tg-tile span{color:#4b4741;font-size:.83rem;line-height:1.3;overflow-wrap:anywhere}
+.tg-tile:hover,.tg-back:hover,.tg-neighbors a:hover{background:#edf3ed}
+.tg-back,.tg-neighbors a{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;font-size:.9rem;font-weight:650}
+.tg-parts,.tg-neighbors{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tg-neighbors{justify-content:space-between}
+.tg-parts button{min-height:44px;padding:7px 10px;border:1px solid #ded8cf;border-radius:11px;background:#fffcf8;color:#225343;font:inherit;font-size:.86rem;cursor:pointer}
+.tg-parts [aria-pressed="true"]{color:white;background:#326754;border-color:#326754}
+ #tg-ui .day-layout{grid-template-columns:minmax(0,1fr)}
+#tg-ui :focus-visible{outline:2px solid #326754;outline-offset:3px}
+@media(max-width:540px){.tg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 3.5v3M16 3.5v3M4 10h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M3.5 12.5 21 6l-4.2 13.2-3.2-3.6L9 19.2l1-4.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-torii" viewBox="0 0 24 24"><path d="M4 8h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 8V5.8h11.6V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 8v11M16 8v11M8 13.5h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 10.5h16c-.5 4.8-3.6 7.5-8 7.5s-7.5-2.7-8-7.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 6.2 10.6 9.2M15 6.2 13.4 9.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-sweet" viewBox="0 0 24 24"><path d="M8 11.2c.5-3 7.5-3 8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.4 11.2h9.2l-.9 7.6H8.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M6.5 8.5h11l-1 11h-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-train" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="11.2" rx="3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 11h15M8 18.2l-1.2 2M16 18.2l1.2 2M8.5 15.2v3M15.5 15.2v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.6" cy="8.2" r=".8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.4" cy="8.2" r=".8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="1.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 11 12 5 20 5c0 8-6 14.2-14 14.2-.6 0-1-.3-1-.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15.2c2-2 4.2-5 6.2-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11v5M12 8h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.6l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10.2 6.2 5h11.6L20 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10.2h16V19H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 19v-5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5h6.2A2.8 2.8 0 0 1 14 8.3V19H8a3 3 0 0 0-3 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 5.5h-6.2A2.8 2.8 0 0 0 10 8.3V19h6a3 3 0 0 1 3 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 17.2h9.2a3.6 3.6 0 0 0 .2-7.2 5 5 0 0 0-9.6-1A3.4 3.4 0 0 0 7.5 17.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.2" cy="5" r="1.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.8 21.2 11.2 15l2.4 2.1 2.4 4M9.2 10.6l3.1 1.5 2.3-1.3 2.2 2.4M8.4 15.6l3.4-2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-tea" viewBox="0 0 24 24"><path d="M6 9.2h9.2V14a3.6 3.6 0 0 1-3.6 3.6H9.6A3.6 3.6 0 0 1 6 14z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.2 10.4h2a2 2 0 1 1 0 4h-2M8 20.2h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.2 20.2 19H3.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10v4.2M12 16.6h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
@@ -518,13 +540,36 @@
   <p class="kicker">Tokyo · two easy days</p>
   <h1 class="display">东京</h1>
   <p class="lede">以东京喜来登都酒店（白金台）为起点。18日下午抵达羽田，晚上可选品川天妇罗，丰洲私汤确认后再去；19日下午购物，晚上看滨离宫 teamLab，可顺路逛唐吉诃德；20日只在白金台慢逛，再取行李去羽田。</p>
-  <a class="fx-entry" href="?tab=itinerary#tokyo-workdays">12/14–17 工作日短行程 ↓</a>
+  <a class="fx-entry" href="?tab=itinerary#tokyo-workdays" data-guide-home>12/14–20 行程目录 ↓</a>
   <a class="fx-entry" id="fx-open" href="?tab=shop#currency-calculator">人民币 ⇄ 日元换算 ↗</a>
   <p class="when" id="when">2026年12月18日（周五）下午抵达羽田，12月20日（周日）晚离开。</p>
   <ol class="route"><li>羽田 T3</li><li>白金台酒店</li><li>品川 / 丰洲</li><li>原宿 / 表参道</li><li>滨离宫 / 唐吉诃德</li><li>白金台 / 返程</li></ol>
 </header>
 <main>
 <section id="tab-itinerary" class="panel" role="tabpanel" aria-labelledby="nav-itinerary">
+<div id="tg-ui" hidden>
+ <div id="tg-home">
+  <div class="sec-head"><div class="sec-kicker">12.14–12.20 · 东京当地时间</div><h2 class="display" tabindex="-1" id="tg-home-title">按日期看行程</h2><p>点一天，只打开当天。找餐厅、购物或散步地点，直接进「周边推荐」。</p></div>
+  <h3 class="tg-label">工作日短行程</h3><div class="tg-grid"><a class="tg-tile" data-view="14" href="?tab=itinerary&amp;day=14#tokyo-w14"><strong>12/14 <small>周一</small></strong><span>涩谷川边看灯</span></a><a class="tg-tile" data-view="15" href="?tab=itinerary&amp;day=15#tokyo-w15"><strong>12/15 <small>周二</small></strong><span>d47 展与涩谷购物</span></a><a class="tg-tile" data-view="16" href="?tab=itinerary&amp;day=16#tokyo-w16"><strong>12/16 <small>周三</small></strong><span>涩谷路口或目黑</span></a><a class="tg-tile" data-view="17" href="?tab=itinerary&amp;day=17#tokyo-w17"><strong>12/17 <small>周四</small></strong><span>白金台散步与宵夜</span></a></div>
+  <h3 class="tg-label">抵达与周末行程</h3><div class="tg-grid"><a class="tg-tile" data-view="18" href="?tab=itinerary&amp;day=18#tokyo-original-trip"><strong>12/18 <small>周五</small></strong><span>羽田抵达、品川晚餐</span></a><a class="tg-tile" data-view="19" href="?tab=itinerary&amp;day=19#tokyo-original-trip"><strong>12/19 <small>周六</small></strong><span>原宿购物、滨离宫夜展</span></a><a class="tg-tile" data-view="20" href="?tab=itinerary&amp;day=20#tokyo-original-trip"><strong>12/20 <small>周日</small></strong><span>白金台散步、羽田返程</span></a></div>
+  <h3 class="tg-label">周边推荐与地图</h3><div class="tg-grid">
+  <a class="tg-tile" data-view="office" href="?tab=itinerary&amp;view=office#tokyo-area-office"><strong>涩谷 · 公司附近</strong><span>吃饭、购物、看展、散步</span></a>
+  <a class="tg-tile" data-view="hotel" href="?tab=itinerary&amp;view=hotel#tokyo-area-hotel"><strong>白金台 · 酒店附近</strong><span>逛街、宵夜、庭园</span></a>
+  <a class="tg-tile" data-view="map" href="?tab=itinerary&amp;view=map#staticMap"><strong>总览地图</strong><span>查看 18–20 日路线及机场位置</span></a>
+  </div>
+ </div>
+ <div id="tg-detail" hidden>
+   <a class="tg-back" href="?tab=itinerary#tab-itinerary" data-view="home">‹ 返回日期目录</a>
+   <h2 class="display" id="tg-title" tabindex="-1"></h2>
+   <p class="foot" id="tg-context" hidden></p>
+   <nav id="tg-parts" class="tg-parts" aria-label="当天内容" hidden>
+    <button type="button" data-part="time">时间安排</button><button type="button" data-part="route">路线导航</button><button type="button" data-part="places">地点</button><button type="button" data-part="options" hidden>弹性建议</button>
+   </nav>
+   <div id="tg-body"></div>
+   <nav id="tg-neighbors" class="tg-neighbors" aria-label="切换日期" hidden><a id="tg-prev"></a><a id="tg-next"></a></nav>
+ </div>
+</div>
+<div id="tg-fallback">
 <!-- TOKYO-WORKDAYS-2026 -->
 <section id="tokyo-workdays" aria-labelledby="tokyo-workdays-title" style="scroll-margin-top:16px">
   <div class="sec-head"><div class="sec-kicker"><span>12.14–12.17 · 涩谷 / 白金台</span></div><h2 class="display" id="tokyo-workdays-title">工作日短行程</h2><p>均为东京当地时间。午休最多一小时，晚间按 19:00 后出发估算；每晚只选一项，不预约、不赶场。下方另有 18–20 日原行程。</p></div>
@@ -569,6 +614,7 @@
   <p class="map-note"><a href="https://www.city.taito.lg.jp/event/kanko/toshinoichi.html" target="_blank" rel="noopener noreferrer">台东区羽子板市</a> · <a class="map-link" href="https://www.donki.com/store/shop_detail.php?shop_id=92" target="_blank" rel="noopener noreferrer">唐吉诃德银座本馆</a> · <a class="map-link" href="https://www.tokyometro.jp/station/shirokanedai/index.html" target="_blank" rel="noopener noreferrer">白金台与白金大道</a> · <a href="https://api.team-lab.cn/e/hamarikyu/" target="_blank" rel="noopener noreferrer">滨离宫 teamLab 活动</a> · <a href="https://www.kotsu.metro.tokyo.jp/subway/mita/" target="_blank" rel="noopener noreferrer">都营地铁线路</a></p>
   <div class="days" id="dayChips" role="tablist" aria-label="三日行程"></div>
   <div id="dayPanel"></div><noscript><p>未开启脚本时，仍可从上面的“三日路线速览”看行程顺序。</p></noscript>
+</div>
 </section>
 
 <section id="tab-transport" class="panel hidden" role="tabpanel" aria-labelledby="nav-transport">
@@ -1096,6 +1142,111 @@ renderFood();
 if(TABS.includes(params.get("tab"))) showTab(params.get("tab"));
 if(params.get("tab")==="shop" && location.hash==="#alpen-tokyo") requestAnimationFrame(()=>document.getElementById("alpen-tokyo").scrollIntoView({block:"start"}));
 window.addEventListener("load", bootMap);
+</script>
+
+<script id="tokyo-guide-views">
+(function(){
+ "use strict";
+ const get=id=>document.getElementById(id);
+ const ui=get("tg-ui"), fallback=get("tg-fallback"), body=get("tg-body");
+ const dates=["14","15","16","17","18","19","20"], week=["周一","周二","周三","周四","周五","周六","周日"];
+ const slot=Object.fromEntries(["14","15","16","17"].map(n=>[n,[get("tokyo-w"+n)]]));
+ slot.office=[get("tokyo-area-office")]; slot.hotel=[get("tokyo-area-hotel")];
+ slot.map=[fallback.querySelector(".map-card")];
+ const dayPanel=get("dayPanel"), choices=["dinner-tsunahachi","meguro-evening","bath-options"].map(get);
+ const keys=["home",...dates,"office","hotel","map"], parts=["time","route","places","options"];
+ const headings={office:"涩谷 · 公司附近",hotel:"白金台 · 酒店附近",map:"总览地图"};
+ let current="", section="time", parked=[];
+ function restore(){ parked.forEach(([node,marker])=>marker.replaceWith(node));parked=[]; }
+ function move(node){const marker=document.createComment("guide view");node.before(marker);parked.push([node,marker]);body.append(node);}
+ function switchPart(key){
+   if(!parts.includes(key)||(key==="options"&&current!=="18")) key="time";
+   section=key;
+   dayPanel.querySelector(".daily-route").hidden=key!=="route";
+   const layout=dayPanel.querySelector(".day-layout");
+   layout.hidden=key!=="time"&&key!=="places";
+   layout.children[0].hidden=key!=="time";
+   layout.children[1].hidden=key!=="places";
+   choices.forEach(node=>node.hidden=key!=="options");
+   Array.from(get("tg-parts").querySelectorAll("button")).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.part===key)));
+ }
+ function url(key, part){
+   const u=new URL(location.href);
+   u.searchParams.set("tab","itinerary");
+   u.searchParams.delete("day");u.searchParams.delete("view");u.searchParams.delete("part");
+   if(dates.includes(key))u.searchParams.set("day",key);
+   else if(key!=="home")u.searchParams.set("view",key);
+   if(part&&part!=="time")u.searchParams.set("part",part);
+   u.hash="tab-itinerary";return u;
+ }
+ function read(){
+   const u=new URL(location.href);
+   if(u.searchParams.get("tab") && u.searchParams.get("tab")!=="itinerary")return ["home","time"];
+   const h=u.hash.slice(1), p=u.searchParams.get("part");
+   const day=u.searchParams.get("day"), view=u.searchParams.get("view"), m=/^(?:tokyo-w|route-)(\d{2})$/.exec(h);
+   if(dates.includes(day)) return [day,p||(h.startsWith("route-")?"route":"time")];
+   if(keys.includes(view))return [view,p];
+   if(m&&dates.includes(m[1]))return [m[1],h.startsWith("route-")?"route":"time"];
+   if(h==="tokyo-area-office")return ["office","time"];
+   if(h==="tokyo-area-hotel")return ["hotel","time"];
+   if(["map","staticMap"].includes(h))return ["map","time"];
+   if(["dinner-tsunahachi","meguro-evening","bath-options"].includes(h))return ["18","options"];
+   if(h==="tokyo-original-trip"||h==="dayPanel")return ["18","time"];
+   return ["home","time"];
+ }
+ function neighbor(id,n){
+   const el=get(id);el.hidden=!n;
+   if(n){el.dataset.view=n;el.href=url(n).href;el.textContent=(id==="tg-prev"?"‹ ":"")+"12/"+n+(id==="tg-next"?" ›":"");}
+ }
+ function render(key,part,focus){
+   restore();choices.forEach(node=>node.hidden=false);current=keys.includes(key)?key:"home";section="time";
+   const home=current==="home",i=dates.indexOf(current), weekend=i>=4;
+   get("tg-home").hidden=!home;get("tg-detail").hidden=home;get("tg-parts").hidden=!weekend;
+   get("tg-neighbors").hidden=i<0;
+   const note=get("tg-context");note.hidden=i<0;
+   note.textContent=weekend?"东京当地时间 · 路线与地点均保留导航链接":"东京当地时间 · 午休最多一小时，晚间从 19:00 后安排";
+   if(!home){
+     get("tg-title").textContent=i>=0?"12/"+current+" "+week[i]:headings[current];
+     if(weekend){
+       curDay=i-4;renderDays();move(dayPanel);
+       if(current==="18") choices.forEach(move);
+       get("tg-parts").querySelector('[data-part="options"]').hidden=current!=="18";
+       switchPart(part);
+     }else (slot[current]||[]).forEach(move);
+     if(i>=0){neighbor("tg-prev",dates[i-1]);neighbor("tg-next",dates[i+1]);}
+     if(current==="map")requestAnimationFrame(()=>{if(window._map){window._map.invalidateSize();get("showAirports").dispatchEvent(new Event("change"));}});
+   }
+   if(focus){const title=get(home?"tg-home-title":"tg-title");title.focus({preventScroll:true});ui.scrollIntoView({block:"start"});}
+ }
+ function open(key,part){
+   showTab("itinerary");history.pushState(null,"",url(key,part));render(key,part,true);
+ }
+ function intercept(e){
+   const a=e.target.closest("a[data-view],a[data-guide-home]");
+   if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();open(a.dataset.view||"home","time");
+ }
+ ui.addEventListener("click",intercept);
+ document.querySelector("[data-guide-home]").addEventListener("click",intercept);
+ get("tg-parts").addEventListener("click",e=>{
+   const button=e.target.closest("button[data-part]");
+   if(!button||button.hidden||button.dataset.part===section)return;
+   switchPart(button.dataset.part);history.replaceState(null,"",url(current,section));
+ });
+ document.querySelectorAll("nav.tabbar button[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+   const tab=b.dataset.tab, target=url(current, section);
+   if(tab!=="itinerary"){target.searchParams.set("tab",tab);target.searchParams.delete("day");target.searchParams.delete("view");target.searchParams.delete("part");target.hash="";}
+   if(target.href!==location.href)history.pushState(null,"",target);
+ }));
+ window.addEventListener("popstate",()=>{
+   const tab=new URL(location.href).searchParams.get("tab");
+   showTab(tab||"itinerary");render(...read(),false);
+ });
+ ui.hidden=false;
+ render(...read(),false);
+ fallback.hidden=true;
+ if(location.hash&&read()[0]!=="home"&&get("tab-itinerary").classList.contains("hidden")===false)requestAnimationFrame(()=>ui.scrollIntoView({block:"start"}));
+})();
 </script>
 <script id="currency-calculator-script">
 (function initCurrencyCalculator(){
