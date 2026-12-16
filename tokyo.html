@@ -508,6 +508,9 @@
 .fx-card{scroll-margin-top:18px}.fx-grid{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:12px;align-items:center}.fx-grid label,.fx-rate-label{display:block;font-size:14px;font-weight:650}.fx-grid input,.fx-rate-label input{display:block;width:100%;box-sizing:border-box;min-height:52px;padding:12px;margin-top:8px;border:1px solid #b9ac98;border-radius:12px;background:#fffdfa;color:#1c1915;font-size:21px}.fx-equals{text-align:center;padding-top:24px}.fx-card button{min-height:44px;border:1px solid #b9ac98;border-radius:10px;background:#f2eadc;color:#1c1915;padding:10px 14px;font:inherit;cursor:pointer}.fx-card button:disabled{opacity:.6}.fx-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.fx-source{font-size:12px!important;color:#6b6258;line-height:1.6!important}.fx-rate-label{margin:14px 0}.fx-card input:focus-visible,.fx-card button:focus-visible{outline:3px solid #2c5874;outline-offset:2px}#fx-message{min-height:24px}.fx-entry{display:inline-block;margin-top:12px;padding:10px 14px;border:1px solid #b9ac98;border-radius:10px;min-height:44px} @media(max-width:480px){.fx-grid{grid-template-columns:1fr;gap:8px}.fx-equals{padding:0}.fx-grid input{font-size:24px}}
 .place-actions{display:flex;flex-wrap:wrap;gap:8px}.place-actions .map-link{min-height:44px;padding:10px 12px;margin:0;border:1px solid #d6ccbd;border-radius:10px}.ride-note{font-size:11px!important;color:#6b6258;line-height:1.5!important;margin-top:8px!important}
 .hotel-leg{padding:10px 0 12px;border-bottom:1px solid var(--line)}.hotel-leg h4,.hotel-leg p{margin:4px 0}.hotel-leg p{font-size:14px}.hotel-leg .map-link{min-height:38px;padding:4px 9px;font-size:12px;margin-top:4px}.daily-route .route-svg{max-height:300px}.daily-route h3{margin-top:8px}.hotel-leg:last-child{border:0}
+.map-days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.map-days button{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 11px;min-height:38px;font:inherit;font-size:13px;cursor:pointer}.map-days button[aria-pressed=true]{background:var(--indigo);color:white;border-color:var(--indigo)}
+.map-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));padding:0 12px 10px;gap:0 12px}.map-place{display:flex;align-items:center;gap:7px;min-height:41px;border-bottom:1px solid var(--line);font-size:13px;text-decoration:none}.map-place b{flex:1}.map-place small{color:var(--muted);font-size:11px;text-align:right}.map-pip{display:inline-block;width:12px;height:12px;flex:0 0 12px;border-radius:100%;border:2px solid var(--poi);background:var(--poi)}.map-pip.optional{background:#fff}.tokyo-pin{background:none;border:0}.tokyo-pin .map-pip{position:absolute;inset:2px;box-shadow:0 0 0 1.4px #fff,0 2px 4px #14131260}
+.tokyo-pin .map-name{position:absolute;z-index:2;font:700 12px/18px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#201c18;white-space:nowrap;background:#fffdf7f5;border:1px solid var(--poi);border-radius:5px;padding:0 4px;pointer-events:auto}.map-name[hidden]{display:none}
 </style>
 <noscript><style>.panel{display:block !important} nav.tabbar{display:none}</style></noscript>
 
@@ -555,7 +558,7 @@
   <h3 class="tg-label">周边推荐与地图</h3><div class="tg-grid">
   <a class="tg-tile" data-view="office" href="?tab=itinerary&amp;view=office#tokyo-area-office"><strong>涩谷 · 公司附近</strong><span>吃饭、购物、看展、散步</span></a>
   <a class="tg-tile" data-view="hotel" href="?tab=itinerary&amp;view=hotel#tokyo-area-hotel"><strong>白金台 · 酒店附近</strong><span>逛街、宵夜、庭园</span></a>
-  <a class="tg-tile" data-view="map" href="?tab=itinerary&amp;view=map#staticMap"><strong>总览地图</strong><span>查看 18–20 日路线及机场位置</span></a>
+  <a class="tg-tile" data-view="map" href="?tab=itinerary&amp;view=map#staticMap"><strong>总览地图</strong><span>12/14–20 地点 · 中文标注与分类颜色</span></a>
   </div>
  </div>
  <div id="tg-detail" hidden>
@@ -596,19 +599,16 @@
       <div>
         <div class="sec-kicker"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></span><span>地图</span></div>
         <h2 class="display">总览地图</h2>
-        <p>点标记可看名称，并打开 Google 地图。市区默认入画；机场较远，需要时再勾选。</p>
+        <p>点旁直接看中文地名；选日期可放大当天路线。点击点位或下方清单，可打开 Google 地图。</p>
       </div>
-      <label class="air"><input type="checkbox" id="showAirports" /> 显示机场</label>
+      <label class="air"><input type="checkbox" id="showAirports" checked /> 显示机场</label>
     </div>
-    <div id="map" role="application" aria-label="东京行程总览交互地图"></div>
+    <div id="mapDays" class="map-days" role="group" aria-label="筛选日期"></div><div id="map" role="application" aria-label="东京行程总览交互地图"></div>
     <p class="map-status" id="mapStatus" hidden></p>
-    <div class="legend">
-      <span><i class="sw" style="background:#3e607d"></i>12/18 抵达 / 泡汤</span>
-      <span><i class="sw" style="background:#8E3B2F"></i>12/19 购物 / 滨离宫</span>
-      <span><i class="sw" style="background:#326754"></i>12/20 白金台 / 返程</span>
-      <span><i class="sw" style="background:#8A6232"></i>美食加店</span>
-    </div>
-    <p class="map-note">国土地理院淡色底图。三色连线表示每日计划顺序而非道路；12/18 丰洲为待确认点；勾选显示机场可查看羽田相关段。下方日期页有详细线路及导航。</p><details class="static" id="staticMap"><summary>三日路线速览（无需加载地图底图）</summary><div style="padding:0 18px 14px"><p><strong>12/18：</strong>羽田机场 T3 → 东京喜来登都酒店 → 品川天妇罗つな八（晚餐备选、未订位） → 餐后丰洲万叶俱乐部（私汤确认后再去；大黑汤为分浴备选） → 东京喜来登都酒店</p><p><strong>12/19：</strong>东京喜来登都酒店 → 原宿始祖鸟 → Apple 表参道 → 汐留晚餐 → 滨离宫大手门 · teamLab → 唐吉诃德银座本馆（可选） → 东京喜来登都酒店。浅草羽子板市仅上午备选。</p><p><strong>12/20：</strong>东京喜来登都酒店 → 白金大道轻松散步 → 回酒店取行李 → 羽田机场 T3</p></div></details>
+    <div class="legend" aria-label="地图图例">
+<span><i class="sw" style="background:#ad501b"></i>餐饮</span><span><i class="sw" style="background:#28724e"></i>景点 / 体验</span><span><i class="sw" style="background:#536b83"></i>住宿 / 交通</span><span><i class="sw" style="background:#7355a0"></i>购物</span><span>空心圆：备选 / 换乘参考</span></div>
+<p class="map-note">国土地理院淡色底图。连线是行程顺序，不是导航线路。地点聚集时可放大或切换日期；下方清单始终显示该范围内全部点位。</p>
+<details class="static" id="mapDirectory" open><summary id="mapCount">点位清单</summary><div id="mapPlaces" class="map-places"></div></details><details class="static" id="staticMap"><summary>三日路线速览（无需加载地图底图）</summary><div style="padding:0 18px 14px"><p><strong>12/18：</strong>羽田机场 T3 → 东京喜来登都酒店 → 品川天妇罗つな八（晚餐备选、未订位） → 餐后丰洲万叶俱乐部（私汤确认后再去；大黑汤为分浴备选） → 东京喜来登都酒店</p><p><strong>12/19：</strong>东京喜来登都酒店 → 原宿始祖鸟 → Apple 表参道 → 汐留晚餐 → 滨离宫大手门 · teamLab → 唐吉诃德银座本馆（可选） → 东京喜来登都酒店。浅草羽子板市仅上午备选。</p><p><strong>12/20：</strong>东京喜来登都酒店 → 白金大道轻松散步 → 回酒店取行李 → 羽田机场 T3</p></div></details>
   </article>
   <p class="map-note">切换日期查看静态路线图、公交地铁换乘和打车入口；所有路线以白金台酒店为基点。</p>
   <p class="map-note"><a href="https://www.city.taito.lg.jp/event/kanko/toshinoichi.html" target="_blank" rel="noopener noreferrer">台东区羽子板市</a> · <a class="map-link" href="https://www.donki.com/store/shop_detail.php?shop_id=92" target="_blank" rel="noopener noreferrer">唐吉诃德银座本馆</a> · <a class="map-link" href="https://www.tokyometro.jp/station/shirokanedai/index.html" target="_blank" rel="noopener noreferrer">白金台与白金大道</a> · <a href="https://api.team-lab.cn/e/hamarikyu/" target="_blank" rel="noopener noreferrer">滨离宫 teamLab 活动</a> · <a href="https://www.kotsu.metro.tokyo.jp/subway/mita/" target="_blank" rel="noopener noreferrer">都营地铁线路</a></p>
@@ -1074,52 +1074,109 @@ function revealStatic(msg){
   n.textContent = msg;
   document.getElementById("staticMap").open = true;
 }
+const MAP_CATS={food:["餐饮","#ad501b"],see:["景点 / 体验","#28724e"],stay:["住宿 / 交通","#536b83"],shop:["购物","#7355a0"]};
+const MAP_ROWS=[["hotel-h","stay","14 15 16 17 18 19 20"],["hotel-a","stay","18 20"],["hotel-v","see","17 20","可选","白金大道"],["hotel-j","shop","19","可选","银座唐吉诃德本馆"],["hotel-k","food","18","晚餐备选","高轮天妇罗つな八"],["hotel-d","see","18","分浴备选","押上大黑汤"],["hotel-t","see","18","私汤待确认","丰洲万叶俱乐部"],["hotel-n","food","19"],["hotel-l","see","19",null,"滨离宫大手门"],["hotel-r","shop","19"],["kaminari","see","19","上午可选","浅草寺羽子板市"],["apple","shop","19"],["appleginza","shop","18","取货视库存","Apple 银座"],["scramble","see","16","天气好再去"],["harbs","food","14 15 16 17","备选","涩谷 HARBS"],["hikarie","stay","14 15 16 17",null,"涩谷 Hikarie",35.65889,139.70333,"渋谷ヒカリエ"],["hik-food","food","14 15 16 17",null,"Hikarie 楼内餐饮",35.65889,139.70333,"渋谷ヒカリエ 6F"],["shin","shop","14 17","可选","Hikarie ShinQs",35.65889,139.70333,"渋谷ヒカリエ ShinQs"],["stream","see","14",null,"涩谷川边冬季灯饰",35.657167,139.703167,"渋谷ストリーム"],["stream-food","food","14","晚餐二选一","涩谷 Stream 餐饮",35.657167,139.703167,"渋谷ストリーム レストラン"],["d47","see","15","午休有余再去","涩谷 d47 时装展",35.65889,139.70333,"d47 MUSEUM 渋谷ヒカリエ"],["square","shop","15",null,"涩谷 Scramble Square",35.65806,139.70139,"渋谷スクランブルスクエア"],["square-food","food","15",null,"涩谷广场餐饮楼层",35.65806,139.70139,"渋谷スクランブルスクエア 12F 13F"],["hachiko","see","16","天气好再去","忠犬八公像",35.659061,139.700679,"忠犬ハチ公像 渋谷"],["atre","food","16 18","备选","目黑 Atré 食品层",35.63399,139.71573,"アトレ目黒"],["meguro","stay","16 18 19","接驳备选","目黑站东口",35.63398,139.71621,"目黒駅 東口"],["donki","shop","17","可选","白金台唐吉诃德",35.6373,139.7262,"プラチナ ドン・キホーテ 白金台店"],["mbar","food","17","馆内备选","酒店 M Bar",35.6396,139.731,"シェラトン都ホテル東京 M BAR"],["bath","see","17","馆内备选","酒店浴场",35.6396,139.731,"シェラトン都ホテル東京 都ヘルスクラブ"],["museum","see","20","下雨备选","港区立乡土历史馆",35.64008,139.72689,"港区立郷土歴史館"],["shinagawa","stay","18","换乘参考","品川站高轮口",35.62847,139.73828,"品川駅 高輪口"],["shiro","stay","17 20","换乘参考","白金台站 2 号口",35.63794,139.72699,"白金台駅 2番出口"],["mita","stay","20","换乘参考","三田站",35.6482,139.7487,"三田駅 都営地下鉄"],["shimbashi","stay","19","换乘参考","新桥站",35.6663,139.7584,"新橋駅"]].map(([id,cat,dates,opt,name,lat,lon,q])=>{
+  const orig=PLACES.find(p=>p.id===id)||{};
+  return {...orig,id,cat,days:dates.split(" "),opt,name:name||orig.name,lat:lat??orig.lat,lon:lon??orig.lon,q:q||orig.q};
+});
+const MAP_ROUTE={
+  "14":["hikarie","stream","hotel-h"],
+  "15":["hikarie","square","hotel-h"],
+  "16":["hikarie","hotel-h"],
+  "17":["hikarie","hotel-h"],
+  "18":["hotel-a","hotel-h"],
+  "19":["hotel-h","hotel-r","apple","hotel-n","hotel-l","hotel-h"],
+  "20":["hotel-h","hotel-a"]
+};
+let mapDay="all",mapLayers=null;
+function mapPointList(){
+  const air=document.getElementById("showAirports").checked;
+  return MAP_ROWS.filter(p=>(air||!p.airport)&&(mapDay==="all"||p.days.includes(mapDay)));
+}
+function paintMapList(points){
+  document.getElementById("mapCount").textContent="点位清单 · "+points.length+" 个";
+  document.getElementById("mapPlaces").innerHTML=points.map(p=>{
+    const [category,color]=MAP_CATS[p.cat];
+    return `<a class="map-place" href="${gm(p.q)}" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="map-pip${p.opt?" optional":""}" style="--poi:${color}"></i><b>${esc(p.name)}</b><small>${esc(category+(p.opt?" · "+p.opt:""))}</small></a>`;
+  }).join("");
+}
+function prepareMapFilters(){
+  const chips=document.getElementById("mapDays");
+  const dates=["all","14","15","16","17","18","19","20"];
+  chips.innerHTML=dates.map(d=>`<button type="button" data-map-day="${d}" aria-pressed="${d==="all"}">${d==="all"?"全部":"12/"+d}</button>`).join("");
+  chips.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-map-day]");
+    if(!b||b.dataset.mapDay===mapDay)return;
+    mapDay=b.dataset.mapDay;
+    chips.querySelectorAll("button").forEach(n=>n.setAttribute("aria-pressed",String(n===b)));
+    refreshMap();
+  });
+  document.getElementById("showAirports").addEventListener("change",refreshMap);
+  refreshMap();
+}
+function refreshMap(){
+  const points=mapPointList();
+  paintMapList(points);
+  if(mapLayers)mapLayers(points);
+}
 function initMap(){
-  const map = L.map("map", {scrollWheelZoom:false, zoomControl:true});
-  const tiles = L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
-    maxZoom: 18,
-    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>'
+  const map = L.map("map", {scrollWheelZoom:false,zoomControl:true});
+  const tiles=L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{
+    maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>'
   }).addTo(map);
-  let tileErrors = 0;
-  tiles.on("tileerror", ()=>{
-    tileErrors += 1;
-    if(tileErrors === 4) revealStatic("底图暂时打不开。标记若没有出现，请看下面的静态总览图，地点按钮仍可打开 Google 地图。");
-  });
-  const layers = [];
-  PLACES.forEach(p=>{
-    const m = L.marker([p.lat, p.lon], {
-      title: p.name,
-      icon: L.divIcon({
-        className: "",
-        iconSize: [16,16],
-        iconAnchor: [8,8],
-        popupAnchor: [0,-10],
-        html: `<span style="display:block;width:16px;height:16px;border-radius:99px;background:${p.color};border:2px solid #FFFCF8;box-shadow:0 1px 3px rgba(28,25,21,.35)"></span>`
-      })
-    });
-    m.bindPopup(`<strong>${esc(p.name)}</strong><br><a href="${gm(p.q)}" target="_blank" rel="noopener noreferrer">打开 Google 地图</a>`);
-    m._isAirport = !!p.airport;
-    layers.push(m);
-    if(!p.airport) m.addTo(map);
-  });
-  const tripRoutes = [{"id":"18","color":"#3e607d","points":[{"key":"a","ll":[35.5449,139.7683]},{"key":"h","ll":[35.6396,139.731]},{"key":"k","ll":[35.6285,139.7375]},{"key":"t","ll":[35.64546,139.78367]},{"key":"h","ll":[35.6396,139.731]}]},{"id":"19","color":"#8e3b2f","points":[{"key":"h","ll":[35.6396,139.731]},{"key":"r","ll":[35.667076,139.704514]},{"key":"p","ll":[35.666405,139.710876]},{"key":"n","ll":[35.6655,139.7602]},{"key":"l","ll":[35.663294,139.763454]},{"key":"h","ll":[35.6396,139.731]}]},{"id":"20","color":"#326754","points":[{"key":"h","ll":[35.6396,139.731]},{"key":"v","ll":[35.6371,139.7261]},{"key":"h","ll":[35.6396,139.731]},{"key":"a","ll":[35.5449,139.7683]}]}];
-  const drawn = tripRoutes.map(r=>L.polyline([], {color:r.color, weight:3, opacity:.62, interactive:false}).addTo(map));
-  function fit(){
-    const showAir = document.getElementById("showAirports").checked;
-    tripRoutes.forEach((r,i)=>drawn[i].setLatLngs(r.points.filter(p=>showAir||p.key!=="a").map(p=>p.ll)));
-    const pts = [];
-    layers.forEach(m=>{
-      if(m._isAirport){
-        if(showAir){ if(!map.hasLayer(m)) m.addTo(map); pts.push(m.getLatLng()); }
-        else if(map.hasLayer(m)) map.removeLayer(m);
-      } else pts.push(m.getLatLng());
-    });
-    if(pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15));
+  let tileErrors=0;
+  tiles.on("tileerror",()=>{if(++tileErrors===4) revealStatic("底图暂时打不开。点位和中文标注仍可看，下方清单也可直接打开导航。");});
+  const pins=L.layerGroup().addTo(map);
+  const route=L.polyline([], {color:"#395161",dashArray:"5 7",weight:2,opacity:.45,interactive:false}).addTo(map);
+  let labels=[], raf=0;
+  function queueLabels(){
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(layoutLabels);
   }
-  document.getElementById("showAirports").addEventListener("change", fit);
-  fit();
-  window._map = map;
-  setTimeout(()=>map.invalidateSize(), 200);
+  function overlap(a,b){return a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;}
+  function layoutLabels(){
+    const size=map.getSize();
+    const rows=labels.flatMap(({marker})=>{
+      const el=marker.getElement(), label=el?.querySelector(".map-name");
+      if(!label)return [];
+      const p=map.latLngToContainerPoint(marker.getLatLng());
+      return [{label,x:p.x-8,y:p.y-8}];
+    });
+    const occupied=rows.map(({x,y})=>({x:x-2,y:y-2,w:20,h:20}));
+    rows.forEach(({label,x,y})=>{
+      label.hidden=false;
+      const w=label.offsetWidth,h=label.offsetHeight;
+      const candidates=[[17,-3],[-w-4,-3],[-w/2+8,-h-4],[-w/2+8,19],[11,-h-6],[-w-2,-h-6],[11,20],[-w-2,20],[11,-h-27],[-w-2,41],[20,40],[-w-7,-h-28]];
+      const pos=candidates.find(([dx,dy])=>{
+        const r={x:x+dx-2,y:y+dy-1,w:w+4,h:h+2};
+        return r.x>1&&r.x+r.w<size.x-1&&r.y>1&&r.y+r.h<size.y-1&&!occupied.some(a=>overlap(a,r));
+      });
+      if(!pos){label.hidden=true;return;}
+      label.style.left=pos[0]+"px";label.style.top=pos[1]+"px";
+      occupied.push({x:x+pos[0]-2,y:y+pos[1]-1,w:w+4,h:h+2});
+    });
+  }
+  map.on("moveend zoomend resize",queueLabels);
+  mapLayers=points=>{
+    pins.clearLayers();labels=[];
+    const byId=Object.fromEntries(points.map(p=>[p.id,p]));
+    route.setLatLngs((MAP_ROUTE[mapDay]||[]).filter(id=>byId[id]).map(id=>[byId[id].lat,byId[id].lon]));
+    [...points].sort((a,b)=>Number(!!a.opt)-Number(!!b.opt)).forEach(p=>{
+      const [category,color]=MAP_CATS[p.cat];
+      const marker=L.marker([p.lat,p.lon],{title:p.name,alt:p.name,icon:L.divIcon({
+        className:"tokyo-pin",iconSize:[16,16],iconAnchor:[8,8],popupAnchor:[0,-10],
+        html:`<i aria-hidden="true" class="map-pip${p.opt?" optional":""}" style="--poi:${color}"></i><span aria-hidden="true" class="map-name" style="--poi:${color}" hidden>${esc(p.name)}</span>`
+      })});
+      marker.bindPopup(`<strong>${esc(p.name)}</strong><br>${esc(category+" · "+p.days.map(d=>"12/"+d).join("、")+(p.opt?" · "+p.opt:""))}<br><a href="${gm(p.q)}" target="_blank" rel="noopener noreferrer">打开 Google 地图</a>`);
+      marker.on("add",()=>marker.getElement()?.setAttribute("aria-label",p.name+"，"+category));
+      marker.addTo(pins);labels.push({marker});
+    });
+    if(points.length)map.fitBounds(points.map(p=>[p.lat,p.lon]),{padding:[30,31],maxZoom:16,animate:false});
+    queueLabels();
+  };
+  refreshMap();
+  window._map=map;
+  setTimeout(()=>map.invalidateSize(),200);
 }
 function bootMap(){
   if(window.__leafletFailed || typeof L === "undefined"){
@@ -1141,6 +1198,7 @@ renderDays();
 renderFood();
 if(TABS.includes(params.get("tab"))) showTab(params.get("tab"));
 if(params.get("tab")==="shop" && location.hash==="#alpen-tokyo") requestAnimationFrame(()=>document.getElementById("alpen-tokyo").scrollIntoView({block:"start"}));
+prepareMapFilters();
 window.addEventListener("load", bootMap);
 </script>
 
